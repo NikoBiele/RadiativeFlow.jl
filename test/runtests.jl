@@ -9,4 +9,6 @@ println("RadiativeFlow.jl tests")
     include("test_diffusion.jl")
     include("test_radiation.jl")
     include("test_convection.jl")
+    include("test_newton.jl")
+    include("test_energy.jl")
 end

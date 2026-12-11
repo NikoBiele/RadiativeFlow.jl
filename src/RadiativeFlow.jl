@@ -29,6 +29,9 @@ include("Operators/mass_flow.jl")
 include("Operators/convection.jl")
 include("Radiation/radiation_domain.jl")
 include("Radiation/radiation_coupling.jl")
+include("Equations/energy.jl")
+include("Solvers/newton.jl")
+include("Solvers/steady.jl")
 
 export FlowMesh, flow_mesh
 

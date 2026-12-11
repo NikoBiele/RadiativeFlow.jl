@@ -78,3 +78,45 @@ struct RadiationCoupling{G<:AbstractFloat}
     emission::Vector{G}
     order::Vector{Int}
 end
+
+"""
+    EnergyEquation{G}
+
+The energy equation of a flow mesh for given mass flows and constant properties, in
+the form the solvers use. The unknowns are the temperatures `T` of the value points
+[K]: the cells, then the walls.
+
+The residual has one row per value point,
+
+    R = constant - linear * T - radiating .* Q
+
+where `Q` is the radiative heat source of every value point at `T`, from
+`radiation`, and is left out without radiation. The rows are:
+
+- a cell: its heat source, minus the heat that leaves it by conduction and
+  convection, minus its radiative source [W/m]. It is the net heat gain of the
+  cell, so it is zero in a steady state.
+- a wall with a set temperature: the set temperature minus the wall temperature
+  [K].
+- a wall with a set heat flow: the heat supplied to the wall from outside, plus the
+  heat conducted to it from its cell, minus its radiative source [W/m].
+
+# Fields
+- `linear`: the part of the residual that is linear in the temperatures, with the
+  sign of a loss.
+- `constant`: the part that does not depend on the temperatures: the heat source of
+  every cell [W/m], then the set temperature [K] or the supplied heat [W/m] of
+  every wall.
+- `radiating`: whether the row of a value point carries its radiative source. It is
+  true for the cells and for the walls with a set heat flow.
+- `radiation`: the radiation coupling, or `nothing` without radiation.
+- `edge_flows`: the matrix that turns the temperatures into the heat flow by
+  conduction and convection through every edge, out of its owner [W/m].
+"""
+struct EnergyEquation{G<:AbstractFloat}
+    linear::SparseMatrixCSC{G, Int}
+    constant::Vector{G}
+    radiating::Vector{Bool}
+    radiation::Union{Nothing, RadiationCoupling{G}}
+    edge_flows::SparseMatrixCSC{G, Int}
+end
