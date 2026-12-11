@@ -1,0 +1,23 @@
+name = "RadiativeFlow"
+uuid = "9039c972-8219-4a62-9d7b-c8efa79efb2b"
+version = "0.1.0"
+authors = ["Nikolaj Maack Bielefeld"]
+
+[deps]
+DiscreteTensorDerivatives = "7583d466-fd83-4f69-8fbe-5e234170999e"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+RayTraceHeatTransfer = "7cf1493d-886e-405c-b582-53b49fa147b6"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+
+[compat]
+DiscreteTensorDerivatives = "0.3"
+LinearAlgebra = "1"
+RayTraceHeatTransfer = "0.28"
+SparseArrays = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

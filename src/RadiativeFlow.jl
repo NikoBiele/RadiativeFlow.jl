@@ -1,0 +1,28 @@
+"""
+    RadiativeFlow
+
+Flow with heat transfer by convection, conduction and radiation in two dimensions.
+The energy balance is a finite-volume balance on the cells of a mesh of triangles
+and quadrilaterals, which are also the cells of the radiation solver
+RayTraceHeatTransfer.jl. The derivatives on scattered points come from
+DiscreteTensorDerivatives.jl.
+"""
+module RadiativeFlow
+
+using LinearAlgebra
+using SparseArrays
+using DiscreteTensorDerivatives
+using RayTraceHeatTransfer
+
+# The meshing functions of RayTraceHeatTransfer.jl are exported again, so that a
+# case can be set up with this package alone
+export block_mesh, refine_mesh
+
+include("types.jl")
+include("Mesh/edge_table.jl")
+include("Mesh/cell_geometry.jl")
+include("Mesh/flow_mesh.jl")
+
+export FlowMesh, flow_mesh
+
+end
