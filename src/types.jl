@@ -44,3 +44,37 @@ struct FlowMesh{G<:AbstractFloat}
     edge_lengths::Vector{G}
     edge_normals::Matrix{G}
 end
+
+"""
+    RadiationCoupling{G}
+
+The radiation of a traced and smoothed domain in the form the flow solver uses.
+Everything is in the order of the value points of the flow mesh: the cells, then
+the walls.
+
+With the temperatures `T` of the value points [K], the radiative heat source of
+every value point is
+
+    Q = exchange * (emission .* T .^ 4)
+
+It is the power an element emits minus the power it absorbs, in the units of the
+radiation domain [W], and positive where the element loses heat by radiation. The
+sources of all value points sum to zero.
+
+# Fields
+- `exchange`: the matrix that turns the emitted powers into the heat sources. It
+  holds the exchange factors with the reflection at the walls and the scattering
+  in the medium resolved.
+- `emission`: the emitted power of every value point per `T^4` [W/K^4]: the
+  emissivity times the area times the Stefan-Boltzmann constant for a wall, and
+  four times the absorption coefficient times the volume times that constant for a
+  cell.
+- `order`: for every element of the radiation domain, in its global order, the
+  value point it belongs to. A vector `v` in value-point order is `v[order]` in the
+  order of the domain.
+"""
+struct RadiationCoupling{G<:AbstractFloat}
+    exchange::Matrix{G}
+    emission::Vector{G}
+    order::Vector{Int}
+end

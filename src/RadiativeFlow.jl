@@ -25,6 +25,8 @@ include("Mesh/flow_mesh.jl")
 include("Operators/value_gradients.jl")
 include("Operators/cell_balance.jl")
 include("Operators/diffusion.jl")
+include("Radiation/radiation_domain.jl")
+include("Radiation/radiation_coupling.jl")
 
 export FlowMesh, flow_mesh
 
