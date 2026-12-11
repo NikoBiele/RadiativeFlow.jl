@@ -22,6 +22,9 @@ include("types.jl")
 include("Mesh/edge_table.jl")
 include("Mesh/cell_geometry.jl")
 include("Mesh/flow_mesh.jl")
+include("Operators/value_gradients.jl")
+include("Operators/cell_balance.jl")
+include("Operators/diffusion.jl")
 
 export FlowMesh, flow_mesh
 
