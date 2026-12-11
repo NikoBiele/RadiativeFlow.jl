@@ -101,7 +101,8 @@ end
     println("  diffusion: conduction with a manufactured solution")
     @testset "manufactured solution" begin
         bump = (T0 = 1000.0, dT = 500.0, a = 2.0, xc = 0.8, yc = 0.9)
-        results = [conduction_errors(cell_size, 0.5, bump) for cell_size in (0.2, 0.1, 0.05)]
+        results = [conduction_errors(cell_size, 0.5, bump)
+                   for cell_size in (0.2, 0.1, 0.05)]
         for r in results
             println("    cells: ", r.n_cells, ", rms: ", r.rms, ", largest: ", r.largest,
                     ", defect: ", r.defect)
